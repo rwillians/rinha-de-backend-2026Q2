@@ -1,0 +1,12 @@
+{
+  "folders": [
+    { "path": ".", "name": "rinha" },
+  ],
+  "extensions": {
+    "recommendations": [
+      "EditorConfig.EditorConfig",
+      "JakeBecker.elixir-ls",
+      "fabiospampinato.vscode-highlight",
+    ]
+  },
+}
