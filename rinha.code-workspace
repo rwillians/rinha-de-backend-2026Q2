@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "path": ".", "name": "rinha" },
+  ],
+  "extensions": {
+    "recommendations": [
+      "EditorConfig.EditorConfig",
+    ],
+  },
+}

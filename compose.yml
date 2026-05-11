@@ -1,0 +1,32 @@
+services:
+  api-01: &api
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    deploy:
+      resources:
+        limits:
+          cpus: '0.42'
+          memory: 160MiB
+  api-02:
+    <<: *api
+  haproxy:
+    image: haproxy:3.3.8-alpine
+    user: root
+    depends_on:
+      - api-01
+      - api-02
+    deploy:
+      resources:
+        limits:
+          cpus: '0.16'
+          memory: 30MiB
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - 9999:80
+
+networks:
+  default:
+    driver: bridge
