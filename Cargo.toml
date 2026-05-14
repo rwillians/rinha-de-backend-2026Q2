@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/index",
+    "crates/build_index",
+    "crates/server",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 0
+strip = "symbols"

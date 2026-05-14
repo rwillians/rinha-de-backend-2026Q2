@@ -4,6 +4,12 @@ services:
       context: .
       dockerfile: Dockerfile
       target: runtime
+    environment:
+      RINHA_BIND: 0.0.0.0:8080
+      RINHA_INDEX: /srv/index.bin
+      RINHA_PROBES: "${RINHA_PROBES:-64}"
+    expose:
+      - "8080"
     deploy:
       resources:
         limits:
@@ -11,9 +17,12 @@ services:
           memory: 160MiB
   api-02:
     <<: *api
+    environment:
+      RINHA_BIND: 0.0.0.0:8080
+      RINHA_INDEX: /srv/index.bin
+      RINHA_PROBES: "${RINHA_PROBES:-64}"
   haproxy:
     image: haproxy:3.3.8-alpine
-    user: root
     depends_on:
       - api-01
       - api-02
@@ -25,7 +34,7 @@ services:
     volumes:
       - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
     ports:
-      - 9999:80
+      - "9999:80"
 
 networks:
   default:
